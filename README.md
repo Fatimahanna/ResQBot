@@ -59,6 +59,8 @@ ResQBot/
 │       ├── sim_thermal
 │       └── visualization.py
 ├── tests/
+│   ├── test_simulations.py
+│   └── test_thermal_sim.py
 ├── data.yaml
 ├── requirements.txt
 └── README.md
@@ -107,6 +109,8 @@ The network contains:
 - Output classification layer
 
 The saved thermal checkpoint and evaluation metrics are available under `data/models/thermal/`.
+
+The model achieved a validation accuracy of 55.93% on 860 samples.
 
 **Experimental limitation:** The available thermal simulation script generates synthetic temperature recordings. The recorded thermal classification results should therefore not be interpreted as proof of reliable real-world sensor performance.
 
