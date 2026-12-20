@@ -1,56 +1,59 @@
-# tests/test_thermal_sim.py
 import json
-import numpy as np
-import os
+import unittest
+from pathlib import Path
 
-def verify_training():
-    print("=== Verifying Thermal AI Training ===")
-    
-    # Check if files exist
-    files_to_check = [
-        'data/processed/thermal/thermal_head.pt',
-        'data/processed/thermal/metrics.json', 
-        'data/processed/thermal/val_logits.npz'
-    ]
-    
-    all_files_exist = True
-    for file in files_to_check:
-        if os.path.exists(file):
-            print(f"PASS: {file} - EXISTS")
-        else:
-            print(f"FAIL: {file} - MISSING!")
-            all_files_exist = False
-    
-    if not all_files_exist:
-        print("Some files are missing. Please run thermal training first.")
-        return False
-    
-    # Check metrics
-    try:
-        with open('data/processed/thermal/metrics.json', 'r') as f:
-            metrics = json.load(f)
-        
-        accuracy = metrics['accuracy']
-        print(f"Accuracy: {accuracy:.3f}")
-        
-        if accuracy > 0.85:
-            print("EXCELLENT - AI is well trained!")
-        elif accuracy > 0.70:
-            print("GOOD - AI is learning")
-        else:
-            print("NEEDS IMPROVEMENT - Accuracy too low")
-        
-        # Show confusion matrix
-        cm = metrics['confusion_matrix']
-        print("Confusion Matrix:")
-        print(f"   Cool: {cm[0]}")
-        print(f"   Hot:  {cm[1]}")
-        
-        return True
-        
-    except Exception as e:
-        print(f"Error reading metrics: {e}")
-        return False
+
+class TestThermalModelArtifacts(unittest.TestCase):
+
+    def setUp(self):
+        self.thermal_dir = Path("data/models/thermal")
+
+    def test_required_artifacts_exist(self):
+        required_files = [
+            "thermal_head.pt",
+            "metrics.json",
+            "val_logits.npz"
+        ]
+
+        for filename in required_files:
+            with self.subTest(filename=filename):
+                self.assertTrue(
+                    (self.thermal_dir / filename).is_file(),
+                    f"Missing thermal artifact: {filename}"
+                )
+
+    def test_metrics_structure(self):
+        metrics_path = self.thermal_dir / "metrics.json"
+
+        with metrics_path.open("r", encoding="utf-8") as file:
+            metrics = json.load(file)
+
+        expected_classes = [
+            "animal",
+            "background",
+            "cool",
+            "hot",
+            "human",
+            "machinery"
+        ]
+
+        self.assertAlmostEqual(
+            metrics["accuracy"], 0.5593023255813954
+        )
+
+        self.assertEqual(metrics["classes"], expected_classes)
+
+        self.assertEqual(
+            len(metrics["confusion_matrix"]),
+            len(expected_classes)
+        )
+
+        for row in metrics["confusion_matrix"]:
+            self.assertEqual(len(row), len(expected_classes))
+
+        for class_name in expected_classes:
+            self.assertIn(class_name, metrics["report"])
+
 
 if __name__ == "__main__":
-    verify_training()
+    unittest.main()

@@ -1,3 +1,4 @@
+
 # Python
 __pycache__/
 *.py[cod]
@@ -6,20 +7,36 @@ __pycache__/
 .Python
 env/
 venv/
-
-# Data
-data/raw/*
-data/processed/*
-
-# Models
-models/saved/*
-
-# Notebooks
-.ipynb_checkpoints
+.venv/
 
 # IDE
 .vscode/
 .idea/
 
-# Misc
+# Raw YOLO datasets
+train/
+valid/
+tests/images/
+tests/labels/
+
+# Generated training outputs
+runs/
+
+# Dataset and processing caches
+*.cache
+data/raw/
+data/processed/
+
+# OS files
 .DS_Store
+Thumbs.db
+
+# Temporary files
+*.log
+/repository_structure.txt
+
+# Intermediate thermal validation output
+data/models/thermal/val_logits.npz
+
+# Downloaded pretrained YOLO weights
+/data/models/vision/
