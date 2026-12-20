@@ -1,13 +1,19 @@
 from ultralytics import YOLO
 
-# Load trained model
-model = YOLO(r"runs\detect\train\weights\best.pt")
+def main():
+    # Load the trained YOLOv8 model
+    model = YOLO("models/vision/best.pt")
 
-# Validate on your validation dataset
-metrics = model.val(data="data.yaml")
+    # Validate the model
+    metrics = model.val(data="data.yaml")
 
-# Print accuracy metrics
-print(f"Precision: {metrics.box.map:.3f}")
-print(f"Recall: {metrics.box.map50:.3f}")
-print(f"mAP@0.5: {metrics.box.map50:.3f}")
-print(f"mAP@0.5:0.95: {metrics.box.map:.3f}")
+    # Display evaluation metrics
+    print("\nVision Model Evaluation")
+    print("-----------------------")
+    print(f"Precision:       {metrics.box.mp:.4f}")
+    print(f"Recall:          {metrics.box.mr:.4f}")
+    print(f"mAP@0.5:         {metrics.box.map50:.4f}")
+    print(f"mAP@0.5:0.95:    {metrics.box.map:.4f}")
+
+if __name__ == "__main__":
+    main()

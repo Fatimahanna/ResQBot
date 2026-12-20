@@ -1,12 +1,16 @@
 from ultralytics import YOLO
 
-# Load your trained model
-model = YOLO(r"runs\detect\train\weights\best.pt")
+def main():
+    # Load the trained YOLOv8 model
+    model = YOLO("models/vision/best.pt")
 
-# Run real-time detection using webcam
-model.predict(
-    source=0,        # 0 = default webcam
-    imgsz=512,       # same size as training
-    conf=0.5,        # confidence threshold
-    show=True        # show live results
-)
+    # Run real-time detection using the default webcam
+    model.predict(
+        source=0,
+        imgsz=512,
+        conf=0.5,
+        show=True
+    )
+
+if __name__ == "__main__":
+    main()
